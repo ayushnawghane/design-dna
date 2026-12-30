@@ -31,7 +31,7 @@ Then start a new session in your project and type:
 
 In Codex, type `$design-dna` instead of `/design-dna`.
 
-If it saves you time, a [star](https://github.com/ayushnawghane/design-dna) helps other people find it. If a value comes out wrong, please [report it](https://github.com/ayushnawghane/design-dna/issues/new/choose).
+If it saves you time, a [star](https://github.com/ayushnawghane/design-dna) helps other people find it. Want to support my work? Get it on [Agensi](https://www.agensi.io/skills/design-dna). If a value comes out wrong, please [report it](https://github.com/ayushnawghane/design-dna/issues/new/choose).
 
 ## How it works
 
