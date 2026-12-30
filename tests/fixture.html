@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture</title>
+<style>
+:root { --brand: #5B3DF5; --brand-dark: #4527D9; --ink: #14122B; --muted: #6B6880; --line: #E4E2EE; --canvas: #F7F6FC; --card: #FFFFFF; --success: #0F8A5F; --success-bg: #DDF5EA; --radius: 12px; }
+@media (prefers-color-scheme: dark) { :root { --canvas: #100E1F; --card: #1C1930; --ink: #F3F1FF; --line: #34304F; } }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 16px/24px Arial, sans-serif; color: var(--ink); background: var(--canvas); padding: 48px; }
+h1 { font-size: 40px; line-height: 48px; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 8px; }
+.lead { color: var(--muted); font-size: 18px; line-height: 28px; margin-bottom: 32px; max-width: 520px; }
+.row { display: flex; gap: 24px; margin-bottom: 40px; }
+.card { width: 280px; height: 180px; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.lift { width: 280px; height: 180px; padding: 24px; background: var(--card); border-radius: 20px; box-shadow: 0 8px 24px rgba(20, 18, 43, .16); }
+.hero { width: 280px; height: 180px; border-radius: 16px; background: linear-gradient(90deg, #5B3DF5, #E93D82); }
+.badge { display: inline-block; height: 24px; line-height: 24px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--success); background: var(--success-bg); }
+button { height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--brand); color: #FFFFFF; font: 700 16px/24px Arial, sans-serif; transition: background-color 150ms ease-out; }
+button:hover { background: var(--brand-dark); }
+button:focus-visible { outline: 3px solid #B9ACFF; outline-offset: 2px; }
+button.quiet { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+button:disabled { opacity: .4; }
+input { width: 280px; height: 44px; padding: 0 14px; border: 1px solid #B8B5C9; border-radius: 8px; font: 400 16px/24px Arial, sans-serif; background: #FFFFFF; }
+.actions { display: flex; gap: 16px; }
+@media (max-width: 768px) { .row { flex-direction: column; } body { padding: 20px; } }
+</style>
+</head>
+<body>
+<h1>Design fixture</h1>
+<p class="lead">Every value on this page is known, so the tools can be checked against it line by line.</p>
+<div class="row">
+<div class="card"><span class="badge">Active</span></div>
+<div class="lift"><strong>Raised card</strong></div>
+<div class="hero"></div>
+</div>
+<div class="actions"><button>Save changes</button><button class="quiet">Cancel</button><button disabled>Disabled</button><input placeholder="Email address"></div>
+</body>
+</html>
