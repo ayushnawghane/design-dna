@@ -24,11 +24,15 @@ python -m pip install pillow numpy pymupdf
 npx skills add ayushnawghane/design-dna
 ```
 
+On macOS and Linux, type `python3` instead of `python`.
+
 This uses the open [skills](https://github.com/vercel-labs/skills) installer. By default it installs for the current project only; add `-g` to have the skill in all your projects. With Bun, use `bunx` instead of `npx`.
 
-### Install from a copy of the repo (Windows)
+### Install from a copy of the repo
 
 Use this if you want to change the skill yourself. It installs for all your projects.
+
+**Windows**
 
 ```powershell
 git clone https://github.com/ayushnawghane/design-dna.git
@@ -44,6 +48,17 @@ The installer copies the skill for each tool whose settings folder it finds:
 | Codex, Gemini tools | `%USERPROFILE%\.agents\skills\design-dna` (shared) |
 
 To install for one tool only, add `-Tools claude`, `-Tools codex` or `-Tools gemini`. Run the command once per tool if you want two.
+
+**macOS and Linux**
+
+```bash
+git clone https://github.com/ayushnawghane/design-dna.git
+cd design-dna
+mkdir -p ~/.claude/skills
+ln -s "$PWD/skills/design-dna" ~/.claude/skills/design-dna
+```
+
+This links the skill for Claude Code, so your edits apply without installing again. For Codex and Gemini tools, use `~/.agents/skills` instead of `~/.claude/skills`.
 
 Start a new session after installing, whichever way you chose. On macOS and Linux, the scripts look for Chrome and Edge in the usual places, but they have only been run on Windows so far.
 
@@ -105,7 +120,7 @@ Reply in plain words, for example "the font is Söhne, and call the brand colour
 
 Run the skill again with the new references and say it is an update: "update design-system/ from this new screenshot". It lists the files that would change, and keeps what you wrote yourself unless you tell it to replace it.
 
-To update the skill itself, run `npx skills update`. If you installed from a copy of the repo, run `git pull` there and then `install.ps1` again.
+To update the skill itself, run `npx skills update`. If you installed from a copy of the repo, run `git pull` there. On Windows, then run `install.ps1` again.
 
 ## Fix problems
 
@@ -113,7 +128,9 @@ To update the skill itself, run `npx skills update`. If you installed from a cop
 |---|---|
 | `/design-dna` isn't found | Start a new session. If it is still missing, run the installer again and read which folders it lists |
 | `No supported tool found` | The installer found no settings folder. Name your tool, for example `-Tools claude` |
-| `Missing package: ...` | Run `python -m pip install pillow numpy pymupdf` with the same `python` your AI tool uses |
+| `Missing package: ...` | Run the install command it prints, with the same Python your AI tool uses |
+| `python: command not found` | Use `python3`. macOS and many Linux systems have no `python` command |
+| `externally-managed-environment` | Your system's Python blocks direct installs. Run `python3 -m venv ~/.design-dna-venv`, then `~/.design-dna-venv/bin/python -m pip install pillow numpy pymupdf`, and tell your AI tool to run the skill's Python scripts with `~/.design-dna-venv/bin/python` |
 | `Chrome or Edge was not found` | Set the environment variable `DESIGN_DNA_BROWSER` to the full path of the browser |
 | `WARNING ... looks like a login or bot-check page` | The site didn't show its real page. Use a screenshot or saved HTML |
 | `answered with HTTP 403` or similar | The site refused the visit or the page doesn't exist. Check the link, or use a screenshot |
@@ -121,13 +138,13 @@ To update the skill itself, run `npx skills update`. If you installed from a cop
 | All sizes are double what you expect | The screenshot is 2x. Say "this is a 2x screenshot" |
 | The font is wrong | Tell it the real name. From an image, the name is only the best match among the fonts it tried |
 | A shadow is slightly off | Very small shadows (blur of 3px or less) are hard to read from an image. A link or code gives the exact one |
-| Many small approvals are asked for | The skill runs one command per step. Allow `node` and `python` for this skill's `scripts` folder in your tool's settings |
+| Many small approvals are asked for | The skill runs one command per step. Allow `node` and `python` (or `python3`) for this skill's `scripts` folder in your tool's settings |
 
 ## Remove it
 
 If you installed with `npx skills add`, run `npx skills remove design-dna` (add `-g` if you installed it for all projects).
 
-If you used `install.ps1`, delete the skill's folder. Codex and Gemini tools share one copy, so removing it affects both.
+If you installed from a copy of the repo, delete the skill's folder. On macOS and Linux, remove the link with `rm ~/.claude/skills/design-dna`. Codex and Gemini tools share one copy, so removing it affects both.
 
 ```powershell
 Remove-Item -Recurse "$env:USERPROFILE\.claude\skills\design-dna"

@@ -13,7 +13,8 @@ from collections import Counter, defaultdict
 try:
     import pymupdf
 except ImportError:
-    sys.exit("Missing package: pymupdf. Run: python -m pip install pymupdf")
+    python = "python" if os.name == "nt" else f"'{sys.executable}'"
+    sys.exit(f"Missing package: pymupdf. Run: {python} -m pip install pymupdf")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")

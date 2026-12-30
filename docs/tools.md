@@ -55,7 +55,7 @@ Positions (`X Y W H`) are always pixels of the original file. Printed sizes are 
 **measure** finds colours, boxes, text lines and gaps:
 
 ```
-python image.py measure IMG [--scale 2] [--json OUT]
+python image.py measure IMG [--scale 2] [--json OUT]   # python3 on macOS and Linux
 ```
 
 ```
@@ -163,4 +163,4 @@ The tests hold the tools to these limits, on pages drawn with known values:
 
 In a JPEG, the main colours must be within 4 levels. Values from web pages, code and PDFs are read, not measured, and must match exactly.
 
-Run the tests from the repo folder with `python tests/test_tools.py`.
+Run the tests from the repo folder with `python tests/test_tools.py` (`python3` on macOS and Linux).

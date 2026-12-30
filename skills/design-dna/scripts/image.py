@@ -23,7 +23,8 @@ try:
     import numpy as np
     from PIL import Image, ImageCms, ImageOps
 except ImportError as error:
-    sys.exit(f"Missing package: {error.name}. Run: python -m pip install pillow numpy")
+    python = "python" if os.name == "nt" else f"'{sys.executable}'"
+    sys.exit(f"Missing package: {error.name}. Run: {python} -m pip install pillow numpy")
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")

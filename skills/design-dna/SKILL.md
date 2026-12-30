@@ -9,7 +9,7 @@ Turn design references into a design system someone can build from. The promise 
 
 Looking at an image tells you what things are. It doesn't tell you their values: hex codes and pixel sizes read by eye are often wrong. Values come from the scripts, meaning comes from you.
 
-Scripts are in `scripts/` next to this file; call them by full path. They need Python with `pillow`, `numpy` and `pymupdf`, Node 22+ or Bun, and Chrome or Edge. If a package is missing, the script prints the install command; ask before installing.
+Scripts are in `scripts/` next to this file; call them by full path. They need Python with `pillow`, `numpy` and `pymupdf`, Node 22+ or Bun, and Chrome or Edge. Commands below say `python`; where that isn't found, as on macOS and many Linux systems, use `python3`. If a package is missing, the script prints the install command; ask before installing.
 
 ## 1. Collect the references
 
