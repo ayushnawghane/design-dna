@@ -10,7 +10,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.join(HERE, "..", "skill", "design-dna", "scripts")
+SCRIPTS = os.path.join(HERE, "..", "skills", "design-dna", "scripts")
 NODE = shutil.which("node") or shutil.which("bun")
 FIXTURE = os.path.join(HERE, "fixture.html")
 W = tempfile.mkdtemp(prefix="design-dna-test-")

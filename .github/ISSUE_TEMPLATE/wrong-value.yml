@@ -1,0 +1,48 @@
+name: A value came out wrong
+description: A colour, size, font, shadow or other value doesn't match the reference
+title: "Wrong value: "
+body:
+  - type: dropdown
+    id: reference
+    attributes:
+      label: What kind of reference was it?
+      options:
+        - Website or HTML
+        - PNG image
+        - JPEG or other image
+        - PDF
+        - Code
+        - Text
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What should the value be?
+      placeholder: "Card corner radius: 12px"
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: What did you get, and with which label?
+      placeholder: "16px, measured"
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Which AI tool did you use?
+      options:
+        - Claude Code
+        - Codex
+        - Antigravity or Gemini
+        - None, I ran the script myself
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: Attach the reference or a link if you may share it. This page is public, so leave out private designs.

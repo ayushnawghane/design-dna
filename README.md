@@ -1,8 +1,35 @@
 # design-dna
 
-A skill that turns design references into a design system, saved as structured markdown files. It works in Claude Code and is written to work in Codex and Gemini tools too.
+A skill for AI coding tools that turns design references into a design system, saved as structured markdown files.
 
-Give it screenshots, PDFs, website links, code or a written description. It measures the real values with scripts instead of guessing them by eye, and labels how sure it is of each one.
+Give it screenshots, PDFs, website links, code or a written description. It measures the real values with scripts instead of guessing them by eye, and labels how sure it is of each one. It works in Claude Code, and is written to work in Codex and Gemini tools too, though it hasn't been tested there yet.
+
+| From this screenshot | To these tokens |
+|---|---|
+| ![A sample page with cards, buttons and an input](docs/example/reference.png) | ![A preview page showing the extracted colours, type sizes, corners, shadows and spacing](docs/example/preview.png) |
+
+See the [full example](docs/example/README.md), including every file it produced.
+
+## Quick start
+
+You need Python 3, Node 22+ or Bun, and Chrome or Edge.
+
+```
+python -m pip install pillow numpy pymupdf
+npx skills add ayushnawghane/design-dna
+```
+
+The second command uses the open [skills](https://github.com/vercel-labs/skills) installer and asks which AI tool to install for. With Bun, use `bunx` instead of `npx`. You can also [install from a copy of this repo](docs/guide.md#install).
+
+Then start a new session in your project and type:
+
+```
+/design-dna make a design system from D:\designs\home.png and https://example.com
+```
+
+In Codex, type `$design-dna` instead of `/design-dna`.
+
+If it saves you time, a [star](https://github.com/ayushnawghane/design-dna) helps other people find it. If a value comes out wrong, please [report it](https://github.com/ayushnawghane/design-dna/issues/new/choose).
 
 ## How it works
 
@@ -10,7 +37,7 @@ Give it screenshots, PDFs, website links, code or a written description. It meas
 2. **Measure** each one: colours, type, spacing, corners, borders, shadows, gradients, and hover, focus and dark mode where the source has them.
 3. **Work out** the design language across all of them.
 4. **Draft** the files in a temporary folder and check them, including a rebuild that is compared with your reference.
-5. **Confirm** with you, then save to your project.
+5. **Confirm** with you, then save to your project. Nothing is saved before you agree.
 
 ## What you get
 
@@ -34,30 +61,18 @@ Every value carries one of these labels:
 | estimated | Judged by eye or likeness, such as a font name taken from an image |
 | proposed | Not in your references; added only if you agree |
 
-Best sources, in order: code or a live link, then PDF, then PNG at 2x, then JPEG. An image can't show hover states, other screen sizes, or the certain name of a font. An image pasted into the chat can't be measured, so give a file path.
+An image can't show hover states, other screen sizes, or the certain name of a font. The guide explains [which references give the best results](docs/guide.md#choose-good-references).
 
-## Install
+## Documentation
 
-Needs Python 3 with three packages, Node 22+ or Bun, and Chrome or Edge.
-
-```powershell
-python -m pip install pillow numpy pymupdf
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-
-This installs for each tool whose config folder exists. To choose, add `-Tools claude`, `-Tools codex` or `-Tools gemini`. Run it again after editing files here.
-
-## Use
-
-```
-/design-dna make a design system from D:\designs\home.png and https://example.com
-```
-
-In Codex, type `$design-dna` instead.
+- [User guide](docs/guide.md): install, choose references, review and save, update, fix problems
+- [Example](docs/example/README.md): one screenshot and the complete design system made from it
+- [Tools](docs/tools.md): the measuring scripts and the checker, which you can also run yourself
+- [Output format](skills/design-dna/references/output-format.md): the rules every generated file follows
 
 ## Privacy
 
-Everything runs on your computer, except what the AI tool itself sends to its model. Links are opened in a browser with an empty temporary profile, so your logins aren't used. Font matching sends font names, never your text, to Google Fonts.
+The measuring runs on your computer. Your AI tool sends what it reads to its model, as it always does. Links are opened in a browser with an empty temporary profile, so your logins aren't used. Font matching sends font names, never your text, to Google Fonts.
 
 ## Tests
 
@@ -66,3 +81,7 @@ python tests/test_tools.py
 ```
 
 The tests render designs whose values are known, and check that each tool recovers them.
+
+## Licence
+
+[MIT](LICENSE). It covers this project's code, not the designs you use as references: logos, photos and licensed fonts still belong to their owners.

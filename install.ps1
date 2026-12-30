@@ -18,7 +18,7 @@ if (-not $Tools) {
 }
 if (-not $Tools) { Write-Host 'No supported tool found. Name one with -Tools.'; return }
 
-$source = Join-Path $PSScriptRoot 'skill\design-dna'
+$source = Join-Path $PSScriptRoot 'skills\design-dna'
 foreach ($tool in $Tools) {
     $target = Join-Path $HomeDir (Join-Path $map[$tool].Skills 'design-dna')
     foreach ($part in '', 'scripts', 'references') {
@@ -35,3 +35,4 @@ if (Get-Command python -ErrorAction SilentlyContinue) {
 if (-not (Get-Command node -ErrorAction SilentlyContinue) -and -not (Get-Command bun -ErrorAction SilentlyContinue)) {
     Write-Host 'Node 22+ or Bun is needed for websites and code.'
 }
+Write-Host 'Done. Start a new session to use it. If it helps you, a star helps others find it: https://github.com/ayushnawghane/design-dna'
