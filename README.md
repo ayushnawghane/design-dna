@@ -1,5 +1,7 @@
 # design-dna
 
+[![Listed on Claude Code Marketplace](https://www.claudemarketplace.net/badge/listed.svg)](https://www.claudemarketplace.net/skills/design-dna-2)
+
 A skill for AI coding tools that turns design references into a design system, saved as structured markdown files.
 
 Give it screenshots, PDFs, website links, code or a written description. It measures the real values with scripts instead of guessing them by eye, and labels how sure it is of each one. It works in Claude Code, and is written to work in Codex and Gemini tools too, though it hasn't been tested there yet.
