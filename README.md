@@ -19,6 +19,14 @@ python -m pip install pillow numpy pymupdf
 npx skills add ayushnawghane/design-dna
 ```
 
+Or directly inside Claude Code (2.1.275+):
+
+```
+/plugin install design-dna --marketplace ayushnawghane/design-dna
+```
+
+**Live showcase:** [See the extracted example & tokens](https://ayushnawghane.github.io/design-dna/)
+
 On macOS and Linux, type `python3` instead of `python`. If pip says the environment is externally managed, see [Fix problems](docs/guide.md#fix-problems).
 
 The second command uses the open [skills](https://github.com/vercel-labs/skills) installer and asks which AI tool to install for. With Bun, use `bunx` instead of `npx`. You can also [install from a copy of this repo](docs/guide.md#install).

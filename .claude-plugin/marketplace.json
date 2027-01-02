@@ -1,0 +1,28 @@
+{
+  "name": "design-dna",
+  "owner": {
+    "name": "Ayush Nawghane",
+    "url": "https://github.com/ayushnawghane"
+  },
+  "metadata": {
+    "description": "Extract a complete design system with measured tokens (colors, type, spacing, radius, borders, shadows, states) from screenshots, PDFs, URLs, or code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "design-dna",
+      "source": "./",
+      "description": "Extract a complete design system with measured tokens (colors, type, spacing, radius, borders, shadows, states) from screenshots, PDFs, URLs, or code.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": [
+        "design-dna",
+        "design-system",
+        "design-tokens",
+        "style-guide",
+        "css",
+        "ui"
+      ]
+    }
+  ]
+}
